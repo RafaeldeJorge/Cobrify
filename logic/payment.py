@@ -5,11 +5,11 @@ INICIO
         DEFINIR constructor (company, customer, payment_date, lines, irpf_percentage)
             SI la empresa no es un Company
                 REGISTRAR un aviso en el log
-                LANZAR ValueError
+                LANZAR TypeError
             GUARDAR la empresa como atributo privado (__company)
             SI el cliente no es un Customer
                 REGISTRAR un aviso en el log
-                LANZAR ValueError
+                LANZAR TypeError
             GUARDAR el cliente como atributo privado (__customer)
             GUARDAR la fecha de pago como atributo privado (__payment_date)
             SI la lista de líneas está vacía
@@ -64,11 +64,11 @@ class Payment:
     ):
         if not isinstance(company, Company):
             logger.warning("Empresa no válida: %s", company)
-            raise ValueError("Es necesario introducir una empresa válida")
+            raise TypeError("Es necesario introducir una empresa válida")
         self.__company = company
         if not isinstance(customer, Customer):
             logger.warning("Cliente no válido: %s", customer)
-            raise ValueError("Es necesario introducir un cliente válido")
+            raise TypeError("Es necesario introducir un cliente válido")
         self.__customer = customer
         self.__payment_date = payment_date
         if not lines:

@@ -12,10 +12,10 @@ INICIO
     DEFINIR clase TaxEntity
         DEFINIR constructor (name, tax_id, address)
             GUARDAR el nombre como atributo privado (__name)
-            VALIDAR el NIF/CIF (_validate_tax_id) y GUARDARLO como atributo privado (__tax_id)
+            VALIDAR el NIF/CIF (validate_tax_id) y GUARDARLO como atributo privado (__tax_id)
             GUARDAR la dirección como atributo privado (__address)
 
-        DEFINIR función _validate_tax_id (tax_id)
+        DEFINIR función validate_tax_id (tax_id)
             QUITAR espacios y PASAR a mayúsculas
             SI no cumple el patrón (TAX_ID_REGEX)
                 REGISTRAR un aviso en el log
@@ -62,11 +62,11 @@ class TaxEntity:
 
     def __init__(self, name: str, tax_id: str, address: str):
         self.__name = name
-        self.__tax_id = self._validate_tax_id(tax_id)
+        self.__tax_id = self.validate_tax_id(tax_id)
         self.__address = address
 
     @staticmethod
-    def _validate_tax_id(tax_id: str) -> str:
+    def validate_tax_id(tax_id: str) -> str:
         """Valida el NIF/CIF; si no es válido, lanza un error «InvalidTaxIdError»."""
         tax_id = tax_id.replace(" ", "").upper()
         if not TAX_ID_REGEX.match(tax_id):
@@ -97,7 +97,7 @@ class Customer(TaxEntity):
         name: nombre o razón social del cliente.
         tax_id: NIF o CIF del cliente.
         address: dirección fiscal del cliente.
-        type: 'empresa' o 'autónomo'.
+        type: 'empresa' o 'autonomo'.
     """
 
     def __init__(self, name: str, tax_id: str, address: str, type: str):

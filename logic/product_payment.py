@@ -6,7 +6,7 @@ INICIO
         DEFINIR constructor (product, quantity)
             SI el producto no es un Product
                 REGISTRAR un aviso en el log
-                LANZAR ValueError
+                LANZAR TypeError
             GUARDAR el producto como atributo privado (__product)
             SI la cantidad no es mayor que 0
                 REGISTRAR un aviso en el log
@@ -46,7 +46,7 @@ class ProductPayment:
     def __init__(self, product: Product, quantity: int):
         if not isinstance(product, Product):
             logger.warning("Producto no válido: %s", product)
-            raise ValueError("Es necesario introducir un producto válido")
+            raise TypeError("Es necesario introducir un producto válido")
         self.__product = product
         if quantity <= 0:
             logger.warning("Cantidad no válida: %s", quantity)
