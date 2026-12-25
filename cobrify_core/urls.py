@@ -8,9 +8,12 @@ INICIO
     DEFINIR la lista d erutas (urlpatterns)
         RUTA "admin/": panel de administración
         RUTA vacía: vista de inicio (home)
+        RUTA "login/": inicio de sesión (LoginView)
+        RUTA "logout/": cierre de sesión (LogoutView)
 FIN
 """
 from django.contrib import admin
+from django.contrib.auth import views as auth_views
 from django.urls import path
 
 from web import views
@@ -18,4 +21,8 @@ from web import views
 urlpatterns = [
     path("admin/", admin.site.urls),
     path("", views.home, name="home"),
+    path("login/", auth_views.LoginView.as_view(template_name="registration/login.html"),
+         name="login",
+    ),
+    path("logout/", auth_views.LogoutView.as_view(), name="logout"),
 ]
