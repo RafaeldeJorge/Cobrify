@@ -10,6 +10,7 @@ INICIO
         RUTA vacía: vista de inicio (home)
         RUTA "login/": inicio de sesión (LoginView)
         RUTA "logout/": cierre de sesión (LogoutView)
+        RUTA "register/": registro de usuarios (register)
 FIN
 """
 from django.contrib import admin
@@ -25,4 +26,5 @@ urlpatterns = [
          name="login",
     ),
     path("logout/", auth_views.LogoutView.as_view(), name="logout"),
+    path("register/", views.register, name="register"),
 ]
