@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h2>Clientes</h2>
+    <p><a href="{% url 'customer_create' %}">Nuevo cliente</a></p>
+    {% if customers %}
+        <table>
+            <thead>
+                <tr>
+                   <th>Nombre</th>
+                   <th>NIF/CIF</th>
+                   <th>Dirección</th>
+                   <th>Tipo</th>
+                   <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for customer in customers %}
+                    <tr>
+                        <td>{{ customer.name }}</td>
+                        <td>{{ customer.tax_id }}</td>
+                        <td>{{ customer.address }}</td>
+                        <td>{{ customer.get_type_display }}</td>
+                        <td>
+                            <a href="{% url 'customer_update' customer.pk %}">Editar</a>
+                            <a href="{% url 'customer_delete' customer.pk %}">Borrar</a>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>Todavía no tienes clientes.</p>
+    {% endif %}
+{% endblock %}

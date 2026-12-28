@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h2>Borrar ciente</h2>
+    {% if has_payments %}
+        <p>No puedes borrar a {{ customer.name }} porque tiene cobros registrados.</p>
+    {% else %}
+        <p>¿Seguro que quieres borrar a {{ customer.name }}?</p>
+        <form method="post">
+            {% csrf_token %}
+            <button type="submit">Sí, borrar</button>
+        </form>
+    {% endif %}
+    <p><a href="{% url 'customer_list' %}">Volver a clientes</a></p>
+{% endblock %}

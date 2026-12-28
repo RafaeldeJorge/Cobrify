@@ -11,6 +11,9 @@
         <nav>
             <ul>
                 <li><a href="{% url 'home' %}">Inicio</a></li>
+                {% if user.profile %}
+                    <li><a href="{% url 'customer_list' %}">Clientes</a></li>
+                {% endif %}
                 {% if user.is_authenticated %}
                     <li>Hola, {{ user.username }}</li>
                     <li>
