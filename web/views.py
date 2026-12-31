@@ -3,29 +3,33 @@ PSEUDOCÓDIGO
 
 INICIO
     IMPORTAR la función que inicia sesión (login)
-    IMPORTAR el control de acceso (login_required)
+    IMPORTAR el control de acceso (login_required, permission_required)
+    IMPORTAR los grupos de usuarios (Group)
     IMPORTAR el formulario de registro de Django (UserCreationForm)
     IMPORTAR las funciones que redirigen y generan páginas (redirect, render)
-    IMPORTAR los formularios (CompanyForm, CustomerForm, PaymentForm, ProductForm, ProductPaymentForm)
-    IMPORTAR los modelos (Company, Customer, Payment, Product, ProductPayment, Profile)
+    IMPORTAR los formularios (CompanyForm, CustomerForm, PaymentForm,
+        ProductForm, ProductPaymentForm)
+    IMPORTAR los modelos (Company, Customer, Payment, Product,
+        ProductPayment, Profile)
 
     DEFINIR vista de inicio (home)
         SI el usuario ha iniciado sesión y no tiene perfil
             REDIRIGIR al formulario de empresa
         DEVOLVER la plantilla home.html
-    
+
     DEFINIR vista de registro (register)
         SI el usuario ha enviado el formulario (POST)
             OBTENER los datos enviados
             SI los datos son válidos
                 GUARDAR el usuario
+                AÑADIR el usuario al grupo "Empresas"
                 INICIAR su sesión
                 REDIRIGIR a la página de inicio
-        
+
         SINO
             CREAR un formulario vacío
         DEVOLVER la plantilla register.html con el formulario
-    
+
     DEFINIR vista de crear empresa (company_create), solo con sesión iniciada
         SI el usuario ya tiene el perfil
             REDIRIGIR a la página de inicio
@@ -39,12 +43,12 @@ INICIO
             CREAR un formulario vacío
         DEVOLVER la plantilla company_form.html con el formulario
 
-    DEFINIR vista de lista de clientes (customer_list), solo con sesión iniciada
+    DEFINIR vista de lista de clientes (customer_list), con sesión y permiso
         OBTENER la empresa del usuario (company)
         OBTENER los clientes de esa empresa (customers)
         DEVOLVER la plantilla customer_list.html con los clientes
-    
-    DEFINIR vista de crear cliente (customer_create), solo con sesión iniciada
+
+    DEFINIR vista de crear cliente (customer_create), con sesión y permiso
         OBTENER la empresa del usuario
         SI el usuario ha enviado el formulario (POST)
             SI los datos son válidos
@@ -55,7 +59,7 @@ INICIO
             CREAR un formulario vacío
         DEVOLVER la plantilla customer_form.html con el formulario
 
-    DEFINIR vista de modificar cliente (customer_update), solo con sesión iniciada
+    DEFINIR vista de modificar cliente (customer_update), con sesión y permiso
         OBTENER la empresa del usuario y el cliente (customer)
         SI el usuario ha enviado el formulario (POST)
             SI los datos son válidos
@@ -65,20 +69,20 @@ INICIO
             CREAR un formulario con los datos del cliente
         DEVOLVER la plantilla customer_form.html con el formulario
 
-    DEFINIR vista de borrar cliente (customer_delete), solo con sesión iniciada
+    DEFINIR vista de borrar cliente (customer_delete), con sesión y permiso
         OBTENER la empresa del usuario y el cliente
         COMPROBAR si el cliente tiene cobros (has_payments)
         SI el usuario ha confirmado (POST) y no tiene cobros
             BORRAR el cliente
             REDIRIGIR a la lista de clientes
         DEVOLVER la plantilla customer_confirm_delete.html
-    
-    DEFINIR vista de la lista de productos (product_list), solo con sesión iniciada
+
+    DEFINIR vista de la lista de productos (product_list), con sesión y permiso
         OBTENER la empresa del usuario (company)
         OBTENER los productos de la empresa (products)
         DEVOLVER la plantilla product_list.html con los productos
-    
-    DEFINIR vista de crear producto (product_create), solo con sesión iniciada
+
+    DEFINIR vista de crear producto (product_create), con sesión y permiso
         OBTENER la empresa del usuario
         SI el usuario ha enviado el formulario (POST)
             SI los datos son válidos
@@ -89,7 +93,7 @@ INICIO
             CREAR un formulario vacío
         DEVOLVER la plantilla product_form.html con el formulario
 
-    DEFINIR vista de modificar producto (product_update), solo con sesión iniciada
+    DEFINIR vista de modificar producto (product_update), con sesión y permiso
         OBTENER la empresa del usuario (company) y el producto (product)
         SI el usuario ha enviado el formulario (POST)
             SI los datos son válidos
@@ -99,7 +103,7 @@ INICIO
             CREAR un formulario con los datos del producto
         DEVOLVER la plantilla product_form.html con el formulario
 
-    DEFINIR vista de borrar producto (product_delete), solo con sesión iniciada
+    DEFINIR vista de borrar producto (product_delete), con sesión y permiso
         OBTENER la empresa del usuario (company) y el producto (product)
         COMPROBAR si el producto aparece en algún cobro (has_payments)
         SI el usuario ha confirmado (POST) y no aparece en ningún cobro
@@ -107,12 +111,12 @@ INICIO
             REDIRIGIR a la lista de productos
         DEVOLVER la plantilla product_confirm_delete.html
 
-    DEFINIR vista de lista de cobros (payment_list), solo con sesión iniciada
+    DEFINIR vista de lista de cobros (payment_list), con sesión y permiso
         OBTENER la empresa del usuario (company)
         OBTENER los cobros de esa empresa (payments)
         DEVOLVER la plantilla payment_list.html con los cobros
-    
-    DEFINIR vista de crear cobro (payment_create), solo con sesión iniciada
+
+    DEFINIR vista de crear cobro (payment_create), con sesión y permiso
         OBTENER la empresa del usuario
         CREAR el formulario con los datos enviados o con el IRPF por defecto
         LIMITAR los clientes a los de la empresa
@@ -121,8 +125,8 @@ INICIO
             GUARDAR el cobro
             REDIRIGIR a la página del cobro
         DEVOLVER la plantilla payment_form.html con el formulario
-    
-    DEFINIR vista de un cobro (payment_detail), solo con sesión iniciada
+
+    DEFINIR vista de un cobro (payment_detail), con sesión y permiso
         OBTENER la empresa del usuario y el cobro (payment)
         CREAR el formulario para añadir un producto
         LIMITAR los productos a los de la empresa
@@ -132,8 +136,8 @@ INICIO
             CALCULAR el importe del cobro (update_amount)
             REDIRIGIR a la página del cobro
         DEVOLVER la plantilla payment_detail.html con el cobro y el formulario
-    
-    DEFINIR vista de modificar cobro (payment_update), solo con sesión iniciada
+
+    DEFINIR vista de modificar cobro (payment_update), con sesión y permiso
         OBTENER la empresa del usuario y el cobro
         CREAR el formulario con los datos enviados o con los del cobro
         LIMITAR los clientes a los de la empresa
@@ -142,15 +146,15 @@ INICIO
             CALCULAR el importe del cobro
             REDIRIGIR a la página del cobro
         DEVOLVER la plantilla payment_form.html con el formulario
-    
-    DEFINIR vista de borrar cobro (payment_delete), solo con sesión iniciada
+
+    DEFINIR vista de borrar cobro (payment_delete), con sesión y permiso
         OBTENER la empresa del usuario y el cobro
         SI el usuario ha confirmado (POST)
             BORRAR el cobro
             REDIRIGIR a la lista de cobros
         DEVOLVER la plantilla payment_confirm_delete.html
-    
-    DEFINIR vista de quitar línea (line_delete), solo con sesión iniciada
+
+    DEFINIR vista de quitar línea (line_delete), con sesión y permiso
         OBTENER la empresa del usuario, la línea y su cobro
         SI el usuario ha pulsado el botón (POST)
             BORRAR la línea
@@ -160,8 +164,9 @@ FIN
 """
 
 from django.contrib.auth import login
-from django.contrib.auth.decorators import login_required
+from django.contrib.auth.decorators import login_required, permission_required
 from django.contrib.auth.forms import UserCreationForm
+from django.contrib.auth.models import Group
 from django.shortcuts import get_object_or_404, redirect, render
 
 from web.forms import (
@@ -195,6 +200,8 @@ def register(request):
         form = UserCreationForm(request.POST)
         if form.is_valid():
             user = form.save()
+            group = Group.objects.get(name="Empresas")
+            user.groups.add(group)
             login(request, user)
             return redirect("home")
     else:
@@ -219,6 +226,7 @@ def company_create(request):
 
 
 @login_required
+@permission_required("web.view_customer", raise_exception=True)
 def customer_list(request):
     """Muestra los clientes de la empresa del usuario."""
     company = get_object_or_404(Company, profiles__user=request.user)
@@ -231,6 +239,7 @@ def customer_list(request):
 
 
 @login_required
+@permission_required("web.add_customer", raise_exception=True)
 def customer_create(request):
     """Crea un cliente en la empresa del usuario."""
     company = get_object_or_404(Company, profiles__user=request.user)
@@ -247,6 +256,7 @@ def customer_create(request):
 
 
 @login_required
+@permission_required("web.change_customer", raise_exception=True)
 def customer_update(request, pk):
     """Modifica un cliente de la empresa del usuario."""
     company = get_object_or_404(Company, profiles__user=request.user)
@@ -262,6 +272,7 @@ def customer_update(request, pk):
 
 
 @login_required
+@permission_required("web.delete_customer", raise_exception=True)
 def customer_delete(request, pk):
     """Borra un cliente de la empresa del usuario si no tiene cobros."""
     company = get_object_or_404(Company, profiles__user=request.user)
@@ -278,6 +289,7 @@ def customer_delete(request, pk):
 
 
 @login_required
+@permission_required("web.view_product", raise_exception=True)
 def product_list(request):
     """Muestra los productos de la empresa del usuario."""
     company = get_object_or_404(Company, profiles__user=request.user)
@@ -286,6 +298,7 @@ def product_list(request):
 
 
 @login_required
+@permission_required("web.add_product", raise_exception=True)
 def product_create(request):
     """Crea un producto de la empresa del usuario."""
     company = get_object_or_404(Company, profiles__user=request.user)
@@ -302,6 +315,7 @@ def product_create(request):
 
 
 @login_required
+@permission_required("web.change_product", raise_exception=True)
 def product_update(request, pk):
     """Modifica un producto de la empresa del usuario."""
     company = get_object_or_404(Company, profiles__user=request.user)
@@ -317,6 +331,7 @@ def product_update(request, pk):
 
 
 @login_required
+@permission_required("web.delete_product", raise_exception=True)
 def product_delete(request, pk):
     """Borra un producto de la empresa del usuario si no tiene cobros."""
     company = get_object_or_404(Company, profiles__user=request.user)
@@ -333,6 +348,7 @@ def product_delete(request, pk):
 
 
 @login_required
+@permission_required("web.view_payment", raise_exception=True)
 def payment_list(request):
     """Muestra los cobros de la empresa del usuario."""
     company = get_object_or_404(Company, profiles__user=request.user)
@@ -341,6 +357,7 @@ def payment_list(request):
 
 
 @login_required
+@permission_required("web.add_payment", raise_exception=True)
 def payment_create(request):
     """Crea un cobro, todavía sin productos."""
     company = get_object_or_404(Company, profiles__user=request.user)
@@ -360,6 +377,7 @@ def payment_create(request):
 
 
 @login_required
+@permission_required("web.change_payment", raise_exception=True)
 def payment_detail(request, pk):
     """Muestra un cobro y le añade productos."""
     company = get_object_or_404(Company, profiles__user=request.user)
@@ -383,6 +401,7 @@ def payment_detail(request, pk):
 
 
 @login_required
+@permission_required("web.change_payment", raise_exception=True)
 def payment_update(request, pk):
     """Modifica los datos de un cobro y recalcula su importe."""
     company = get_object_or_404(Company, profiles__user=request.user)
@@ -400,6 +419,7 @@ def payment_update(request, pk):
 
 
 @login_required
+@permission_required("web.delete_payment", raise_exception=True)
 def payment_delete(request, pk):
     """Borra un cobro de la empresa del usuario con sus líneas."""
     company = get_object_or_404(Company, profiles__user=request.user)
@@ -415,6 +435,7 @@ def payment_delete(request, pk):
 
 
 @login_required
+@permission_required("web.delete_productpayment", raise_exception=True)
 def line_delete(request, pk):
     """Quita un producto de un cobro y recalcula su importe."""
     company = get_object_or_404(Company, profiles__user=request.user)
