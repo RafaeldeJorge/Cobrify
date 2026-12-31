@@ -30,7 +30,7 @@ INICIO
         DEFINIR empresa (company): clave foránea a Company
         DEFINIR descripción (description): texto
         DEFINIR precio (price): decimal, mayor que 0
-        DEFINIR tipo de IVA (vat_rate): los mismos valores que en logic/product.py
+        DEFINIR tipo de IVA (vat_rate): valores de logic/product.py
 
         DEFINIR función __str__
             DEVOLVER el texto "descripción - precio €"
@@ -45,6 +45,8 @@ INICIO
         DEFINIR función validar (clean)
             SI el cliente no pertenece a la empresa
                 LANZAR ValidationError
+
+        DEFINIR propiedades calculadas (subtotal, vat_amount, irpf_amount)
         
         DEFINIR función calcular importe (update_amount)
             OBTENER las líneas del cobro
@@ -54,7 +56,7 @@ INICIO
         DEFINIR función __str__
             DEVOLVER el texto "cliente - fecha - importe €"
 
-    DEFINIR clase pago del producto (ProductPayment), que hereda de models.Model
+    DEFINIR clase línea de cobro (ProductPayment), que hereda de models.Model
         DEFINIR cobro (payment): clave foránea a Payment
         DEFINIR producto (product): clave foránea a Product
         DEFINIR cantidad (quantity): entero mayor que 0
@@ -94,7 +96,7 @@ VAT_CHOICES = [(value, f"{value} %") for value in ALLOWED_VAT]
 
 
 class TaxEntity(models.Model):
-    """Entidad fiscal abstracta con los datos comunes de empresas y clientes."""
+    """Entidad fiscal abstracta con datos comunes de empresas y clientes."""
 
     name = models.CharField("nombre", max_length=150)
     tax_id = models.CharField("NIF/CIF", max_length=12)
@@ -223,13 +225,24 @@ class Payment(models.Model):
             if self.customer.company_id != self.company_id:
                 raise ValidationError("El cliente no pertenece a la empresa")
 
+    @property
+    def subtotal(self) -> Decimal:
+        """Suma de las líneas sin IVA."""
+        return sum(line.subtotal for line in self.lines.all())
+
+    @property
+    def vat_amount(self) -> Decimal:
+        """Suma del IVA de las líneas."""
+        return sum(line.vat_amount for line in self.lines.all())
+
+    @property
+    def irpf_amount(self) -> Decimal:
+        """Importe del IRPF que se resta."""
+        return self.subtotal * self.irpf_percentage / 100
+
     def update_amount(self) -> None:
         """Calcula el importe total a partir de las líneas y lo guarda."""
-        lines = self.lines.all()
-        subtotal = sum(line.subtotal for line in lines)
-        vat_amount = sum(line.vat_amount for line in lines)
-        irpf_amount = subtotal * self.irpf_percentage / 100
-        total = subtotal + vat_amount - irpf_amount
+        total = self.subtotal + self.vat_amount - self.irpf_amount
         self.amount = round(total, 2)
         self.save()
 

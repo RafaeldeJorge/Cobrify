@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h2>Productos</h2>
+    <p><a href="{% url 'product_create' %}">Nuevo producto</a></p>
+    {% if products %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Descripción</th>
+                    <th>Precio sin IVA</th>
+                    <th>IVA</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for product in products %}
+                    <tr>
+                        <td>{{ product.description }}</td>
+                        <td>{{ product.price }} €</td>
+                        <td>{{ product.get_vat_rate_display }}</td>
+                        <td>
+                            <a href="{% url 'product_update' product.pk %}">Editar</a>
+                            <a href="{% url 'product_delete' product.pk %}">Borrar</a>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>Todavía no tienes productos.</p>
+    {% endif %}
+{% endblock %}

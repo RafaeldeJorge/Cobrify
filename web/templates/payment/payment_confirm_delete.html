@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h2>Borrar cobro</h2>
+    <p>¿Seguro que quieres borrar el cobro a {{ payment.customer.name }} de {{ payment.amount }} €?</p>
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit">Sí, borrar</button>
+    </form>
+    <p><a href="{% url 'payment_list' %}">Volver a cobros</a></p>
+{% endblock %}

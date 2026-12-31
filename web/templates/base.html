@@ -13,6 +13,8 @@
                 <li><a href="{% url 'home' %}">Inicio</a></li>
                 {% if user.profile %}
                     <li><a href="{% url 'customer_list' %}">Clientes</a></li>
+                    <li><a href="{% url 'product_list' %}">Productos</a></li>
+                    <li><a href="{% url 'payment_list' %}">Cobros</a></li>
                 {% endif %}
                 {% if user.is_authenticated %}
                     <li>Hola, {{ user.username }}</li>
