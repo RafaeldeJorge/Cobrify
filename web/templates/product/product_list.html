@@ -2,7 +2,7 @@
 
 {% block content %}
     <h2>Productos</h2>
-    <p><a href="{% url 'product_create' %}">Nuevo producto</a></p>
+    <p><a class="btn" href="{% url 'product_create' %}">Nuevo producto</a></p>
     {% if products %}
         <table>
             <thead>

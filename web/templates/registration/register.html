@@ -1,11 +1,21 @@
 {% extends "base.html" %}
+{% load static %}
 
 {% block content %}
-    <h2>Crear cuenta</h2>
-    <form method = "post">
-        {% csrf_token %}
-        {{ form.as_p }}
-        <button type="submit">Registrarse</button>
-    </form>
-    <p>¿Ya tienes cuenta? <a href="{% url 'login' %}">Inicia sesión</a></p>
+    <div class="auth">
+        <div class="auth-image">
+            <img src="{% static 'img/register.svg' %}" alt="">
+            <p>Tu empresa, lista en dos pasos</p>
+        </div>
+        <div class="auth-form">
+            <h2>Crear cuenta</h2>
+            <p>Primero tu usuario y después los datos de tu empresa.</p>
+            <form method="post">
+                {% csrf_token %}
+                {{ form.as_p }}
+                <button type="submit">Registrarse</button>
+            </form>
+            <p>¿Ya tienes cuenta? <a href="{% url 'login' %}">Inicia sesión</a></p>
+        </div>
+    </div>
 {% endblock %}

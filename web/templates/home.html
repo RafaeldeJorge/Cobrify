@@ -1,9 +1,66 @@
 {% extends "base.html" %}
 
+{% block banner %}
+    <section class="banner">
+        <div class="banner-text">
+            {% if user.profile %}
+                <h2>Hola, {{ user.profile.company.name }}</h2>
+                <p>Registra los cobros de tu empresa de forma sencilla.</p>
+                <a class="btn" href="{% url 'payment_create' %}">Nuevo cobro</a>
+            {% else %}
+                <h2>Los cobros de tu empresa, bajo control</h2>
+                <p>Registra tus cobros y Cobrify calcula el IVA y el IRPF.</p>
+                <a class="btn" href="{% url 'register' %}">Crear cuenta</a>
+            {% endif %}
+        </div>
+        <div class="ticket">
+            <p>✅ Ejemplo de cobro</p>
+            <p class="amount">1060,00 €</p>
+            <p>Base: 1000,00 €</p>
+            <p>IVA (21%): 210,00 €</p>
+            <p>IRPF (15%): -150,00 €</p>
+        </div>
+    </section>
+{% endblock %}
+
 {% block content %}
-    <h2>Bienvenido a Cobrify</h2>
-    <p>Registra los cobros de tu empresa de forma sencilla.</p>
-{% if user.is_authenticated %}
-    <p>Tu empresa: {{ user.profile.company.name }} </p>
-{% endif %}
+    {% if user.profile %}
+        <h2>¿Qué quieres hacer?</h2>
+        <div class="cards">
+            <a class="card" href="{% url 'customer_list' %}">
+                <span class="icon">👥</span>
+                <h3>Clientes</h3>
+                <p>Guarda los datos de las empresas a las que cobras.</p>
+            </a>
+            <a class="card" href="{% url 'product_list' %}">
+                <span class="icon">📦</span>
+                <h3>Productos</h3>
+                <p>Crea tus productos con su precio y su IVA.</p>
+            </a>
+            <a class="card" href="{% url 'payment_list' %}">
+                <span class="icon">💶</span>
+                <h3>Cobros</h3>
+                <p>Registra y consulta todo lo que has cobrado.</p>
+            </a>
+        </div>
+    {% else %}
+        <h2>Cómo funciona</h2>
+        <div class="cards">
+            <div class="card">
+                <span class="icon">1</span>
+                <h3>Regístrate</h3>
+                <p>Crea tu usuario y añade los datos de tu empresa.</p>
+            </div>
+            <div class="card">
+                <span class="icon">2</span>
+                <h3>Añade tus datos</h3>
+                <p>Guarda tus clientes y tus productos.</p>
+            </div>
+            <div class="card">
+                <span class="icon">3</span>
+                <h3>Registra cobros</h3>
+                <p>Cobrify calcula el total por ti.</p>
+            </div>
+        </div>
+    {% endif %}
 {% endblock %}

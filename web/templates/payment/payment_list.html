@@ -2,7 +2,7 @@
 
 {% block content %}
     <h2>Cobros</h2>
-    <p><a href="{% url 'payment_create' %}">Nuevo cobro</a></p>
+    <p><a class="btn" href="{% url 'payment_create' %}">Nuevo cobro</a></p>
     {% if payments %}
         <table>
             <thead>

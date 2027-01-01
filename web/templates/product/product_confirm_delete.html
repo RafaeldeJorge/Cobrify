@@ -8,7 +8,7 @@
         <p>¿Seguro que quieres borrar {{ product.description }}?</p>
         <form method="post">
             {% csrf_token %}
-            <button type="submit">Sí, borrar</button>
+            <button type="submit" class="btn-danger">Sí, borrar</button>
         </form>
     {% endif %}
     <p><a href="{% url 'product_list' %}">Volver a productos</a></p>

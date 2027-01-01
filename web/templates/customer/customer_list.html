@@ -2,16 +2,16 @@
 
 {% block content %}
     <h2>Clientes</h2>
-    <p><a href="{% url 'customer_create' %}">Nuevo cliente</a></p>
+    <p><a class="btn" href="{% url 'customer_create' %}">Nuevo cliente</a></p>
     {% if customers %}
         <table>
             <thead>
                 <tr>
-                   <th>Nombre</th>
-                   <th>NIF/CIF</th>
-                   <th>Dirección</th>
-                   <th>Tipo</th>
-                   <th>Acciones</th>
+                    <th>Nombre</th>
+                    <th>NIF/CIF</th>
+                    <th>Dirección</th>
+                    <th>Tipo</th>
+                    <th>Acciones</th>
                 </tr>
             </thead>
             <tbody>
