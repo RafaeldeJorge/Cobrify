@@ -2,6 +2,7 @@
 PSEUDOCÓDIGO
 
 INICIO
+    IMPORTAR el registro de mensajes (logging)
     IMPORTAR la función que inicia sesión (login)
     IMPORTAR el control de acceso (login_required, permission_required)
     IMPORTAR los grupos de usuarios (Group)
@@ -24,8 +25,8 @@ INICIO
                 GUARDAR el usuario
                 AÑADIR el usuario al grupo "Empresas"
                 INICIAR su sesión
+                ESCRIBIR en el log
                 REDIRIGIR a la página de inicio
-
         SINO
             CREAR un formulario vacío
         DEVOLVER la plantilla register.html con el formulario
@@ -38,6 +39,7 @@ INICIO
             SI los datos son válidos
                 GUARDAR la empresa
                 CREAR el perfil que une al usuario con la empresa
+                ESCRIBIR en el log
                 REDIRIGIR a la página de inicio
         SINO
             CREAR un formulario vacío
@@ -54,6 +56,7 @@ INICIO
             SI los datos son válidos
                 ASIGNAR la empresa al cliente
                 GUARDAR el cliente
+                ESCRIBIR en el log
                 REDIRIGIR a la lista de clientes
         SINO
             CREAR un formulario vacío
@@ -74,6 +77,7 @@ INICIO
         COMPROBAR si el cliente tiene cobros (has_payments)
         SI el usuario ha confirmado (POST) y no tiene cobros
             BORRAR el cliente
+            ESCRIBIR en el log
             REDIRIGIR a la lista de clientes
         DEVOLVER la plantilla customer_confirm_delete.html
 
@@ -88,6 +92,7 @@ INICIO
             SI los datos son válidos
                 ASIGNAR la empresa al producto
                 GUARDAR el producto
+                ESCRIBIR en el log
                 REDIRIGIR a la lista de productos
         SINO
             CREAR un formulario vacío
@@ -108,6 +113,7 @@ INICIO
         COMPROBAR si el producto aparece en algún cobro (has_payments)
         SI el usuario ha confirmado (POST) y no aparece en ningún cobro
             BORRAR el producto
+            ESCRIBIR en el log
             REDIRIGIR a la lista de productos
         DEVOLVER la plantilla product_confirm_delete.html
 
@@ -123,6 +129,7 @@ INICIO
         SI el usuario ha enviado el formulario (POST) y es válido
             ASIGNAR la empresa al cobro
             GUARDAR el cobro
+            ESCRIBIR en el log
             REDIRIGIR a la página del cobro
         DEVOLVER la plantilla payment_form.html con el formulario
 
@@ -151,6 +158,7 @@ INICIO
         OBTENER la empresa del usuario y el cobro
         SI el usuario ha confirmado (POST)
             BORRAR el cobro
+            ESCRIBIR en el log
             REDIRIGIR a la lista de cobros
         DEVOLVER la plantilla payment_confirm_delete.html
 
@@ -162,6 +170,8 @@ INICIO
         REDIRIGIR a la página del cobro
 FIN
 """
+
+import logging
 
 from django.contrib.auth import login
 from django.contrib.auth.decorators import login_required, permission_required
@@ -203,6 +213,7 @@ def register(request):
             group = Group.objects.get(name="Empresas")
             user.groups.add(group)
             login(request, user)
+            logging.info(f"Usuario registrado: {user}")
             return redirect("home")
     else:
         form = UserCreationForm()
@@ -219,6 +230,7 @@ def company_create(request):
         if form.is_valid():
             company = form.save()
             Profile.objects.create(user=request.user, company=company)
+            logging.info(f"Empresa {company.pk} creada por {request.user}")
             return redirect("home")
     else:
         form = CompanyForm()
@@ -249,6 +261,7 @@ def customer_create(request):
             customer = form.save(commit=False)
             customer.company = company
             customer.save()
+            logging.info(f"Cliente {customer.pk} creado por {request.user}")
             return redirect("customer_list")
     else:
         form = CustomerForm()
@@ -280,6 +293,7 @@ def customer_delete(request, pk):
     has_payments = customer.payments.exists()
     if request.method == "POST" and not has_payments:
         customer.delete()
+        logging.info(f"Cliente {pk} borrado por {request.user}")
         return redirect("customer_list")
     return render(
         request,
@@ -308,6 +322,7 @@ def product_create(request):
             product = form.save(commit=False)
             product.company = company
             product.save()
+            logging.info(f"Producto {product.pk} creado por {request.user}")
             return redirect("product_list")
     else:
         form = ProductForm()
@@ -339,6 +354,7 @@ def product_delete(request, pk):
     has_payments = product.lines.exists()
     if request.method == "POST" and not has_payments:
         product.delete()
+        logging.info(f"Producto {pk} borrado por {request.user}")
         return redirect("product_list")
     return render(
         request,
@@ -372,6 +388,7 @@ def payment_create(request):
         payment = form.save(commit=False)
         payment.company = company
         payment.save()
+        logging.info(f"Cobro {payment.pk} creado por {request.user}")
         return redirect("payment_detail", payment.pk)
     return render(request, "payment/payment_form.html", {"form": form})
 
@@ -426,11 +443,12 @@ def payment_delete(request, pk):
     payment = get_object_or_404(Payment, pk=pk, company=company)
     if request.method == "POST":
         payment.delete()
+        logging.info(f"Cobro {pk} borrado por {request.user}")
         return redirect("payment_list")
     return render(
         request,
         "payment/payment_confirm_delete.html",
-        {"payment": payment}
+        {"payment": payment},
     )
 
 
